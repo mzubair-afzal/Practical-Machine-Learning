@@ -1,0 +1,189 @@
+Question 1
+
+Which of the following are components in building a machine learning algorithm?
+
+
+
+Statistical inference
+
+Creating features.
+
+
+
+Machine learning
+
+Artificial intelligence
+
+Training and test sets
+
+1 point
+
+Zubair bhai, iska sahi jawab hai:
+
+👉 Creating features
+
+Waja (Reason):
+Machine Learning ke "Components" (Hisso) mein sab se zaroori cheez Features hoti hain. Lecture mein teacher ne bataya hai ke process kuch aise chalta hai: Question -> Input Data -> Features -> Algorithm -> Parameters -> Evaluation
+
+Statistical inference alag cheez hai (wo regression mein hoti hai).
+
+Training and test sets "Study Design" ka hissa hain, algorithm ka nahi.
+
+Is liye Creating features ko tick karein. ✅
+
+
+
+
+
+Question 2
+
+Suppose we build a prediction algorithm on a data set and it is 100% accurate on that data set. Why might the algorithm not work well if we collect a new data set?
+
+
+
+We have too few predictors to get good out of sample accuracy.
+
+Our algorithm may be overfitting the training data, predicting both the signal and the noise.
+
+We have used neural networks which has notoriously bad performance.
+
+We may be using bad variables that don't explain the outcome.v
+
+1 point
+
+Zubair bhai, iska sahi jawab hai:
+
+👉 Our algorithm may be overfitting the training data, predicting both the signal and the noise.
+
+Waja (Reason):
+Yeh wohi "Rat'ta Lagana" (Overfitting) wala concept hai jo hum ne discuss kiya tha. Agar model Training Data par 100% result de raha hai, iska matlab hai usne Asli Pattern (Signal) ke sath sath Faltu Cheezein (Noise) bhi yaad kar li hain. Jab naya data aayega (jismein wo purana "Shor" nahi hoga), to model fail ho jaye ga.
+
+Isay tick karein aur aagay barhein! 🦁✅
+
+
+
+Question 3
+
+What are typical sizes for the training and test sets?
+
+
+
+
+
+50% training set, 50% test set
+
+60% in the training set, 40% in the testing set.
+
+90% training set, 10% test set
+
+10% test set, 90% training set
+
+1 point
+
+Zubair bhai, iska sahi jawab hai:
+
+👉 60% in the training set, 40% in the testing set.
+
+Waja (Reason):
+Course mein teacher (Jeff Leek) ne "Study Design" walay lecture mein bataya hai ke medium size data ke liye 60% Training aur 40% Testing aik standard rule of thumb hai.
+
+Training (60%): Is par model seekhta hai.
+
+Testing (40%): Is par model ka imtehan hota hai.
+
+(Note: Agar data bohot bara ho to hum 80/20 ya 90/10 bhi karte hain, lekin is quiz ke mutabiq 60/40 best option hai). ✅🚀
+
+
+
+
+
+Question 4
+
+What are some common error rates for predicting binary variables (i.e. variables with two possible values like yes/no, disease/normal, clicked/didn't click)? Check the correct answer(s).
+
+
+
+R^2
+
+Correlation
+
+Root mean squared error
+
+Median absolute deviation
+
+Predictive value of a positive
+
+1 point
+
+Zubair bhai, iska sahi jawab hai:
+
+👉 Predictive value of a positive
+
+Waja (Reason):
+Sawal mein Binary Variables (Yes/No, Disease/Normal) ki baat ho rahi hai.
+
+Predictive Value of a Positive (PPV): Yeh check karta hai ke "Agar model ne kaha hai ke banda beemar hai, to waqayi wo kitne % beemar hai?" Yeh Binary classification ka hissa hai.
+
+Baaki options kyun ghalat hain?
+
+R 
+2
+ , RMSE, Correlation, Median Absolute Deviation: Yeh sab Continuous Variables (Numbers walay data) ke liye use hotay hain, jaise kisi ki salary ya height predict karna. Yeh Yes/No walay data ke liye nahi hotay.
+
+Isay tick karein aur submit karein! 🦁✅
+
+
+
+Question 5
+
+Suppose that we have created a machine learning algorithm that predicts whether a link will be clicked with 99% sensitivity and 99% specificity. The rate the link is clicked is 1/1000 of visits to a website. If we predict the link will be clicked on a specific visit, what is the probability it will actually be clicked?
+
+
+
+
+
+9%
+
+99.9%
+
+50%
+
+99%
+
+1 point
+
+Zubair bhai, is sawal ka jawab thora confusing lag sakta hai, lekin math ke hisaab se bilkul seedha hai.
+
+Iska sahi jawab hai:
+
+👉 9%
+
+Waja (Explanation - Yeh 9% kyun hai?):
+Sawal yeh hai ke agar machine kehti hai "Click hoga", to kitne chance hain ke waqayi click ho?
+
+Aap soch rahay honge ke machine 99% accurate hai to jawab 99% hona chahiye, lekin yahan "Rare Event" ka masla hai. Click karne walay log bohot kam hain (1000 mein se sirf 1).
+
+Is hisaab se dekhein: Farz karein 1,000 visits hain:
+
+Asli Clicks: Sirf 1 banda click karega. (Kyunke rate 1/1000 hai).
+
+No Clicks: 999 log click nahi karenge.
+
+Machine ki Prediction:
+
+Asli Click (1 banda): Machine 99% theek hai, to wo is 1 banday ko pakar legi. (1 True Positive).
+
+No Clicks (999 log): Machine 99% theek hai, matlab 1% ghalti karegi.
+
+999×1%≈10 log.
+
+Yani machine ghalti se 10 logon ke baray mein keh degi ke "Yeh click karenge" (halanke wo nahi karenge). (10 False Positives).
+
+Result: Machine ne total 11 logon ko "Click" predict kiya (1 Sahi + 10 Ghalat). Lekin un mein se Asli Click sirf 1 tha.
+
+Probability= 
+11
+1
+​
+ ≈9%
+Isliye jawab 9% hai. Isay tick karein aur Week 1 Quiz Finish karein! 🦁🎉

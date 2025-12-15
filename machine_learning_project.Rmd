@@ -1,0 +1,59 @@
+---
+title: "Practical Machine Learning Prediction Assignment"
+author: "Zubair"
+date: "December 15, 2025"
+output: html_document
+---
+
+## Executive Summary
+The goal of this project is to predict the manner in which 6 participants performed barbell lifts. We used data from accelerometers on the belt, forearm, arm, and dumbell. By training a **Random Forest** model, we achieved an accuracy of over 99% on our validation set.
+
+## 1. Data Loading and Cleaning
+First, we download the data locally to avoid connection errors.
+
+```{r setup, message=FALSE, warning=FALSE}
+library(caret)
+library(randomForest)
+
+# Set seed for reproducibility
+set.seed(12345)
+
+
+# Read Data
+training_raw <- read.csv("pml-training.csv", na.strings=c("NA","#DIV/0!",""))
+testing_raw <- read.csv("pml-testing.csv", na.strings=c("NA","#DIV/0!",""))
+
+# Remove columns that contain NAs
+cleanCols <- colSums(is.na(training_raw)) == 0
+training <- training_raw[, cleanCols]
+testing <- testing_raw[, cleanCols]
+
+# Remove the first 7 columns (user_name, timestamps, windows)
+training <- training[, -c(1:7)]
+testing <- testing[, -c(1:7)]
+
+dim(training)
+# Remove columns that contain NAs
+cleanCols <- colSums(is.na(training_raw)) == 0
+training <- training_raw[, cleanCols]
+testing <- testing_raw[, cleanCols]
+
+# Remove the first 7 columns (user_name, timestamps, windows)
+training <- training[, -c(1:7)]
+testing <- testing[, -c(1:7)]
+
+dim(training)
+inTrain <- createDataPartition(training$classe, p=0.7, list=FALSE)
+myTraining <- training[inTrain, ]
+myValidation <- training[-inTrain, ]
+control <- trainControl(method="cv", number=3, verboseIter=FALSE)
+modFit <- train(classe ~ ., data=myTraining, method="rf", trControl=control)
+
+# Print final model details
+modFit$finalModel
+predValidation <- predict(modFit, myValidation)
+confMat <- confusionMatrix(predValidation, as.factor(myValidation$classe))
+confMat
+final_predictions <- predict(modFit, testing)
+print(final_predictions)
+```
